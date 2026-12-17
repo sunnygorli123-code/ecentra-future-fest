@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as MagazineRouteImport } from './routes/magazine'
+import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as SponsorsRouteImport } from './routes/sponsors'
 import { Route as TechnicalRouteImport } from './routes/technical'
@@ -30,6 +32,16 @@ const AboutRoute = AboutRouteImport.update({
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MagazineRoute = MagazineRouteImport.update({
+  id: '/magazine',
+  path: '/magazine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaygroundRoute = PlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScheduleRoute = ScheduleRouteImport.update({
@@ -57,6 +69,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/explore': typeof ExploreRoute
+  '/magazine': typeof MagazineRoute
+  '/playground': typeof PlaygroundRoute
   '/schedule': typeof ScheduleRoute
   '/sponsors': typeof SponsorsRoute
   '/technical': typeof TechnicalRoute
@@ -66,6 +80,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/explore': typeof ExploreRoute
+  '/magazine': typeof MagazineRoute
+  '/playground': typeof PlaygroundRoute
   '/schedule': typeof ScheduleRoute
   '/sponsors': typeof SponsorsRoute
   '/technical': typeof TechnicalRoute
@@ -76,6 +92,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/explore': typeof ExploreRoute
+  '/magazine': typeof MagazineRoute
+  '/playground': typeof PlaygroundRoute
   '/schedule': typeof ScheduleRoute
   '/sponsors': typeof SponsorsRoute
   '/technical': typeof TechnicalRoute
@@ -87,6 +105,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/explore'
+    | '/magazine'
+    | '/playground'
     | '/schedule'
     | '/sponsors'
     | '/technical'
@@ -96,6 +116,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/explore'
+    | '/magazine'
+    | '/playground'
     | '/schedule'
     | '/sponsors'
     | '/technical'
@@ -105,6 +127,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/explore'
+    | '/magazine'
+    | '/playground'
     | '/schedule'
     | '/sponsors'
     | '/technical'
@@ -115,6 +139,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ExploreRoute: typeof ExploreRoute
+  MagazineRoute: typeof MagazineRoute
+  PlaygroundRoute: typeof PlaygroundRoute
   ScheduleRoute: typeof ScheduleRoute
   SponsorsRoute: typeof SponsorsRoute
   TechnicalRoute: typeof TechnicalRoute
@@ -142,6 +168,20 @@ declare module '@tanstack/react-router' {
       path: '/explore'
       fullPath: '/explore'
       preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/magazine': {
+      id: '/magazine'
+      path: '/magazine'
+      fullPath: '/magazine'
+      preLoaderRoute: typeof MagazineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playground': {
+      id: '/playground'
+      path: '/playground'
+      fullPath: '/playground'
+      preLoaderRoute: typeof PlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schedule': {
@@ -179,6 +219,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ExploreRoute: ExploreRoute,
+  MagazineRoute: MagazineRoute,
+  PlaygroundRoute: PlaygroundRoute,
   ScheduleRoute: ScheduleRoute,
   SponsorsRoute: SponsorsRoute,
   TechnicalRoute: TechnicalRoute,
